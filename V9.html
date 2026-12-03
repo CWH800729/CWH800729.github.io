@@ -327,9 +327,39 @@
     .action-buttons {
       position: fixed;
       bottom: 20px;
-      left: 20px;  /* 改為靠左 */
+      left: 20px;
       z-index: 1000;
-      max-width: 300px;  /* 限制最大寬度 */
+      max-width: min(320px, calc(100vw - 32px));
+    }
+
+    .action-buttons .action-dock-toggle {
+      width: 48px;
+      height: 48px;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: grid;
+      place-items: center;
+      border-radius: 50% !important;
+      background: #245f52 !important;
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.24);
+      font-size: 20px !important;
+    }
+
+    .action-buttons .action-dock-toggle:hover {
+      background: #19483e !important;
+    }
+
+    .action-buttons .action-container {
+      display: none;
+      width: min(320px, calc(100vw - 32px));
+      max-height: min(70vh, 560px);
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .action-buttons.is-open .action-container {
+      display: block;
     }
 
     .action-container {
@@ -1701,8 +1731,11 @@
     <img id="photoPreview" alt="點位照片預覽">
   </div>
 
-  <div class="action-buttons">
-    <div class="action-container">
+  <div class="action-buttons" id="actionDock">
+    <button type="button" class="action-dock-toggle" id="actionDockToggle" aria-label="展開資料操作" aria-expanded="false" aria-controls="actionContainer" title="資料操作">
+      <i class="fas fa-gear" aria-hidden="true"></i>
+    </button>
+    <div class="action-container" id="actionContainer">
       <div class="action-buttons-row">
         <button onclick="exportAllData()">匯出資料</button>
         <button onclick="importData()">匯入資料</button>
@@ -1753,6 +1786,17 @@
   </div>
 
   <script>
+    function toggleActionDock() {
+      const dock = document.getElementById('actionDock');
+      const toggle = document.getElementById('actionDockToggle');
+      const isOpen = dock.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? '收合資料操作' : '展開資料操作');
+      toggle.title = isOpen ? '收合資料操作' : '資料操作';
+    }
+
+    document.getElementById('actionDockToggle').addEventListener('click', toggleActionDock);
+
     // 在其他 script 內容之前添加日期相關函數
     function formatDate(date) {
       const year = date.getFullYear();
