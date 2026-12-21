@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f26032"><meta name="description" content="65 乞丐盟：先找想吃的7折以下即期商品，再找附近有貨的超商。互動原型，所有庫存與門市皆為示意。">
+<title>65 乞丐盟｜讓你活著，撐到領薪水</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3Zm6-3v17m6-14v17"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3Zm4 0V5a4 4 0 0 1 8 0v2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3c-9-1-16 2-16 9a7 7 0 0 0 7 8c7 0 9-8 9-17ZM4 21 16 9"/></symbol>
+<symbol id="i-rice" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Zm3-2c-2-4 3-3 1-7m5 7c-2-4 3-3 1-7m5 7c-2-4 3-3 1-7"/></symbol>
+<symbol id="i-ball" viewBox="0 0 24 24"><path d="m10 4-7 12a3 3 0 0 0 3 4h12a3 3 0 0 0 3-4L14 4a2.5 2.5 0 0 0-4 0Z"/><path d="M9 20v-7h6v7"/></symbol>
+<symbol id="i-noodle" viewBox="0 0 24 24"><path d="M2 13h20a10 9 0 0 1-20 0ZM7 13V5m4 8V4m4 9V3M5 6l16-4M5 9l16-4"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M3 12h18v9H3Zm0 4c3 3 4-3 7 0s4-3 7 0 4 0 4 0M5 12V8h14v4M12 8V4m0 0c-3-1 0-3 0-3s3 2 0 3"/></symbol>
+<symbol id="i-bread" viewBox="0 0 24 24"><path d="M5 10C-2 3 25 0 19 10v11H5Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+</defs></svg>
+<header class="header"><div class="header-inner">
+<a class="brand" href="./" aria-label="65乞丐盟首頁"><span class="brand-mark">65<span>折</span></span><span>乞丐盟<small>GOOD FOOD. BETTER PRICE.</small></span></a>
+<nav class="desktop-nav" aria-label="主要導覽"><button class="nav-item active" id="navExplore">探索即期美食</button><button class="nav-item" id="navStores">附近門市</button></nav>
+<div class="header-actions"><button class="location-button" id="locationButton"><svg><use href="#i-pin"/></svg><span id="locationLabel">我的位置</span><svg class="tiny"><use href="#i-chevron"/></svg></button><span class="header-divider"></span><button class="icon-button favorite-nav" id="favoritesButton" aria-label="我的收藏"><svg><use href="#i-heart"/></svg><span class="favorite-counter" id="favoriteCounter" hidden>0</span></button></div>
+</div></header>
+<main class="page">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">月底生存指南</div><h1>讓你活著，<span class="orange">撐到領薪水。</span></h1><p><b>吃土也能有質感。</b> 找到想吃的 7 折以下即期品，再看附近哪家有貨。</p></div>
+</section>
+<section class="finder" aria-label="搜尋7折以下即期商品">
+<form id="searchForm" class="search-bar"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="今天想吃什麼？搜尋飯糰、便當、麵食…" autocomplete="off" aria-label="搜尋商品"><div class="radius-control"><svg><use href="#i-pin"/></svg><label class="sr-only" for="radiusSelect">搜尋距離</label><select id="radiusSelect"><option value="500">附近 500 公尺</option><option value="1000" selected>附近 1 公里</option><option value="2000">附近 2 公里</option></select></div><button class="search-submit" type="submit">找晚餐續命</button></form>
+<div class="filter-row"><span class="filter-label">超商</span><div id="brandFilters" class="brand-filters"></div><button class="reset-filters" id="resetFilters">重設篩選</button></div>
+<div class="category-row" id="categories"></div>
+</section>
+<div class="demo-banner"><svg><use href="#i-info"/></svg><p><b>原型體驗</b><span class="banner-separator">｜</span>目前為示意商品、門市與庫存，僅模擬 7 折以下即期品搜尋，非超商即時資料。</p><span class="demo-badge">DEMO</span></div>
+<div class="results-head"><div><h2 id="resultsTitle">今晚的生存物資</h2><p id="resultSummary" aria-live="polite"></p></div><div class="results-controls"><label class="sr-only" for="sortSelect">排序方式</label><select id="sortSelect"><option value="distance">距離由近到遠</option><option value="price">折後價由低到高</option><option value="saving">省最多優先</option></select><div class="view-switch"><button class="selected" id="gridView" aria-label="商品檢視" aria-pressed="true"><svg><use href="#i-grid"/></svg></button><button id="mapView" aria-label="地圖檢視" aria-pressed="false"><svg><use href="#i-map"/></svg></button></div></div></div>
+<div class="results-layout" id="resultsLayout"><section id="productGrid" class="product-grid" aria-label="商品搜尋結果"></section><aside class="map-sidebar" id="mapSidebar"><div class="map-heading"><h3><svg><use href="#i-map"/></svg>有好食的地方</h3><span>示意地圖</span></div><div class="neighborhood-map" id="neighborhoodMap"><svg class="map-base" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice" aria-label="附近門市位置概念圖"><rect width="400" height="310" fill="#edf0e9"/><g fill="#e1e6dd" stroke="#d8dfd4" stroke-width="1"><rect x="12" y="10" width="78" height="57" rx="8"/><rect x="109" y="10" width="88" height="57" rx="6"/><rect x="218" y="10" width="71" height="57" rx="6"/><rect x="310" y="10" width="89" height="57" rx="6"/><rect x="12" y="89" width="78" height="82" rx="6"/><rect x="109" y="89" width="88" height="82" rx="6"/><rect x="216" y="89" width="74" height="82" rx="6"/><rect x="310" y="89" width="78" height="82" rx="6"/><rect x="12" y="193" width="78" height="65" rx="6"/><rect x="109" y="193" width="88" height="65" rx="6"/><rect x="216" y="193" width="74" height="65" rx="6"/><rect x="310" y="193" width="78" height="65" rx="6"/><rect x="109" y="280" width="88" height="57" rx="6"/><rect x="216" y="280" width="74" height="57" rx="6"/><rect x="310" y="280" width="78" height="57" rx="6"/></g><path d="M-10 79H410M-10 182H410M-10 269H410M100-10V330M207-10V330M300-10V330" stroke="#fff" stroke-width="13" fill="none"/><rect x="14" y="194" width="75" height="63" rx="7" fill="#caddba"/><g fill="#adc99a"><circle cx="28" cy="208" r="8"/><circle cx="75" cy="240" r="9"/><circle cx="42" cy="245" r="6"/></g><text x="32" y="232" font-size="11" fill="#718568">公園</text><path d="M-15 315 415-10" stroke="#fff" stroke-width="23"/><path d="M-15 315 415-10" stroke="#f5e7bd" stroke-width="14"/><circle cx="202" cy="157" r="83" fill="#fa8e5020" stroke="#ee8658" stroke-dasharray="4 5"/><g font-size="10" fill="#9ca397" font-family="sans-serif"><text x="120" y="74">鄰近街道</text><text x="320" y="180">鄰近街道</text></g></svg><div class="map-pins" id="mapPins"></div><div class="you-dot" title="搜尋中心（示意）"><span></span></div><span class="you-label">搜尋中心</span><button class="map-recenter" id="mapRecenter" aria-label="重新定位"><svg><use href="#i-target"/></svg></button><span class="map-watermark">門市位置為模擬</span></div><div class="map-list-head"><b id="storeCount">附近有貨門市</b><span>僅顯示 7 折以下即期品</span></div><div id="storeList" class="store-list"></div><div class="map-note"><svg><use href="#i-info"/></svg><span>點選商品，即可比較各門市的示意庫存。</span></div></aside></div>
+
+</main>
+<footer><a class="footer-brand" href="./">65 乞丐盟</a><span>薪水會遲到，肚子不會。</span><button id="aboutButton">關於示意資料</button><small>© 2026 65 乞丐盟 · 第一版原型</small></footer>
+<dialog id="modal"><div class="modal-top"><span id="modalEyebrow">7 折以下即期品</span><button class="icon-button" id="closeModal" aria-label="關閉視窗"><svg><use href="#i-close"/></svg></button></div><div id="modalBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>
